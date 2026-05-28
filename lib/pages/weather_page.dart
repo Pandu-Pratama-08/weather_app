@@ -33,11 +33,84 @@ class _WeatherPageState extends State<WeatherPage> {
     }
   }
 
+  String getAnimation () {
+    final main = _weather?.mainCondition.toLowerCase()??"";
+    switch (main) {
+      case "clouds":
+        return "assets/icons/cloudy.json";
+      case "rain":
+        return "assets/icons/rainy.json";
+      case "clear":
+        return "assets/icons/sunny.json";
+      case "thunderstorm":
+        return "assets/icons/storm.json";
+      case "snow":
+        return "assets/icons/snowy.json";
+      case "fog":
+        return "assets/icons/foggy.json";
+      default:
+        return "assets/icons/sunny.json";
+    }
+  }
+
+  LinearGradient getBackgroundGradient() {
+    final condition = _weather?.mainCondition.toLowerCase();
+    switch (condition) {
+      case "clear":
+        return const LinearGradient(
+          colors: [Color(0xFF2193b0), Color(0xFF6dd5ed)],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        );
+      case "clouds":
+        return LinearGradient(
+          colors: [Colors.blueGrey.shade300, Colors.blueGrey.shade100],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        );
+      case "rain":
+        return LinearGradient(
+          colors: [Colors.indigo.shade800, Colors.blueGrey.shade600],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        );
+      case "thunderstorm":
+        return const LinearGradient(
+          colors: [Color(0xFF373B44), Color(0xFF4286f4)],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        );
+      case "snow":
+        return const LinearGradient(
+          colors: [Colors.white, Colors.blueAccent],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        );
+      case "mist":
+      case "fog":
+      case "haze":
+        return LinearGradient(
+          colors: [Colors.grey.shade400, Colors.grey.shade200],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        );
+      default:
+        return const LinearGradient(
+          colors: [Colors.grey, Colors.white],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        );
+    }
+  }
+
   @override
     Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.grey.shade100,
-      body: SafeArea(
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: getBackgroundGradient(),
+        ),
         child: Padding(
           padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
           child: Center(
@@ -64,11 +137,18 @@ class _WeatherPageState extends State<WeatherPage> {
                           _getWeather(value);
                         }
                       },
+                      style: GoogleFonts.poppins(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 16,
+
+                      ),
                       decoration: InputDecoration(
                         prefixIcon: Icon(Icons.search, color: Colors.grey),
                         hintText: "Search City...",
-                        hintStyle: GoogleFonts.poppins(color: Colors.grey.shade400),
+                        hintStyle: GoogleFonts.poppins(
+                          color: Colors.grey.shade400),
                         border: InputBorder.none,
+                        contentPadding: EdgeInsets.only(top: 11)
                       ),
                     ),
                   ),
@@ -87,7 +167,7 @@ class _WeatherPageState extends State<WeatherPage> {
                   SizedBox(
                     height: 220,
                     width: 220,
-                    child: Lottie.asset("assets/icons/snowy.json"),
+                    child: Lottie.asset(getAnimation()),
                   ),
                   SizedBox(height: 15),
                   Text(
